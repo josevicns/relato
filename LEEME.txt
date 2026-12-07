@@ -1,0 +1,42 @@
+RELATO (web app) — la misma Relato, sin Xcode ni modo desarrollador
+
+Se instala desde Safari en la pantalla de inicio. No caduca y no necesita el modo desarrollador.
+
+PUBLICARLA EN GITHUB PAGES (una sola vez, mejor desde el Mac)
+1. Entra en github.com con tu cuenta (josevicns).
+2. Arriba a la derecha, "+" > "New repository".
+   Nombre: relato. Marca "Public". Pulsa "Create repository".
+3. En la página del repositorio pulsa "uploading an existing file".
+   Arrastra TODOS los archivos de esta carpeta (no la carpeta, su contenido).
+   Pulsa "Commit changes".
+4. En el repositorio: "Settings" > "Pages" (menú de la izquierda).
+   En "Branch" elige "main" y "/ (root)" y pulsa "Save".
+5. Espera 1-2 minutos. La dirección será:
+   https://josevicns.github.io/relato/
+
+INSTALARLA EN EL IPHONE
+1. Abre esa dirección en Safari.
+2. Botón Compartir > "Añadir a pantalla de inicio" > Añadir.
+3. Ábrela siempre desde ese icono (no desde Safari).
+4. Ajustes de la app: pon la dirección de Nocturne, el token o el API secret
+   y pulsa "Probar conexión". Si quieres estimar con IA, pon la clave de Anthropic.
+5. Si quieres avisos, activa "Avisarme de subidas y bajadas" y acepta el permiso.
+
+Si "Probar conexión" dice que no puede conectar aunque la dirección esté bien,
+es que tu Nocturne no admite conexiones desde otra web (CORS). En ese caso
+la servimos desde la propia Raspberry.
+
+ACTUALIZAR
+Sube los archivos nuevos al repositorio (mismo paso 3, sustituyendo).
+La app coge la versión nueva la siguiente vez que la abras con conexión.
+
+QUÉ CAMBIA RESPECTO A LA APP DE XCODE
+- Ya no lee de Salud de Apple (ni la glucosa ni los pasos). Los pasos se
+  siguen leyendo del informe "Recuento de pasos" de Nocturne.
+- Los avisos solo salen con la app abierta (antes, abierta o recién cerrada).
+- El diario empieza vacío. Ajustes > "Recuperar una copia" acepta el
+  comidas.json de la app anterior (sin fotos). Haz copias con
+  "Guardar copia del diario" (incluye las fotos).
+- Los ajustes (token, clave) se vuelven a poner una vez.
+
+Información orientativa. No sustituye el consejo médico.
