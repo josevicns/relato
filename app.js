@@ -512,7 +512,8 @@ function abrirAnadir() {
       <div class="seccion">FOTO</div>
       <div class="grupo">
         <img id="n-vista" class="vista-foto" hidden alt="">
-        <label class="accion">📷 <span id="n-foto-txt">Hacer foto</span><input id="n-foto" type="file" accept="image/*" capture="environment" hidden></label>
+        <label class="accion">📷 Hacer foto<input id="n-foto-camara" type="file" accept="image/*" capture="environment" hidden></label>
+        <label class="accion">🖼 Elegir de Fotos<input id="n-foto-galeria" type="file" accept="image/*" hidden></label>
         <button class="accion" id="n-ia" hidden>✨ Estimar hidratos con IA</button>
       </div>
 
@@ -544,19 +545,22 @@ function abrirAnadir() {
 
   $('n-nombre').addEventListener('input', () => { guardarBtn.disabled = !$('n-nombre').value.trim(); });
 
-  $('n-foto').addEventListener('change', async ev => {
+  const recibirFoto = async ev => {
     const f = ev.target.files && ev.target.files[0];
     if (!f) return;
     try {
       n.foto = await reducirFoto(f);
       $('n-vista').src = URL.createObjectURL(n.foto);
       $('n-vista').hidden = false;
-      $('n-foto-txt').textContent = 'Repetir foto';
       $('n-ia').hidden = false;
     } catch {
       mensaje('No he podido leer la foto.');
     }
-  });
+    ev.target.value = '';
+  };
+
+  $('n-foto-camara').addEventListener('change', recibirFoto);
+  $('n-foto-galeria').addEventListener('change', recibirFoto);
 
   $('n-ia').addEventListener('click', async () => {
     if (!n.foto || n.ocupado) return;
