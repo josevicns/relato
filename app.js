@@ -493,52 +493,39 @@ function valorLocal(ms) {
   return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}T${p(d.getHours())}:${p(d.getMinutes())}`;
 }
 
-const ICONO_CAMARA = '<svg class="icono" viewBox="0 0 28 24"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6H9l1.6-2.4h6.8L19 6h3.5A2.5 2.5 0 0 1 25 8.5v10a2.5 2.5 0 0 1-2.5 2.5h-17A2.5 2.5 0 0 1 3 18.5z"/><circle cx="14" cy="13.5" r="4"/><circle cx="21" cy="9.5" r=".5"/></svg>';
-const ICONO_FOTOTECA = '<svg class="icono" viewBox="0 0 28 24"><rect x="3" y="7" width="18" height="14" rx="2.5"/><path d="M7 3.5h15.5A2.5 2.5 0 0 1 25 6v11"/><path d="M3.5 18.5l5-5 3.5 3.5 3-3 5.5 5.5"/><circle cx="9" cy="11" r="1.3"/></svg>';
-const ICONO_CODIGO = '<svg class="icono" viewBox="0 0 28 24"><path d="M4 7.5V4.5A1.5 1.5 0 0 1 5.5 3H8M20 3h2.5A1.5 1.5 0 0 1 24 4.5v3M24 16.5v3a1.5 1.5 0 0 1-1.5 1.5H20M8 21H5.5A1.5 1.5 0 0 1 4 19.5v-3M9 8v8M11.5 8v8M13.5 8v8M16 8v8M19 8v8"/></svg>';
-
 function abrirAnadir() {
   const n = { foto: null, producto: null, fuente: '', ocupado: false, pararEscaner: null };
   estado.modal = true;
-  const ahora = valorLocal(Date.now());
-  capaModal.innerHTML = `<div class="hoja nativa">
+  capaModal.innerHTML = `<div class="hoja">
     <div class="hoja-barra">
-      <button class="cristal" data-m="cancelar">Cancelar</button>
+      <button class="enlace" data-m="cancelar">Cancelar</button>
       <b>Nueva comida</b>
-      <button class="cristal fuerte" data-m="guardar" disabled>Guardar</button>
+      <button class="enlace fuerte" data-m="guardar" disabled>Guardar</button>
     </div>
     <div class="hoja-cuerpo">
-      <div class="seccion">Qué es</div>
+      <div class="seccion">QUÉ ES</div>
       <div class="grupo">
         <input id="n-nombre" placeholder="Nombre (por ejemplo, tostada con aceite)" autocomplete="off">
-        <div class="linea">Hora
-          <span class="fila-der">
-            <input id="n-dia" class="pastilla" type="date" value="${ahora.slice(0, 10)}">
-            <input id="n-hora" class="pastilla" type="time" value="${ahora.slice(11)}">
-          </span>
-        </div>
+        <label class="linea">Hora <input id="n-fecha" type="datetime-local" value="${valorLocal(Date.now())}"></label>
       </div>
 
-      <div class="seccion">Foto</div>
+      <div class="seccion">FOTO</div>
       <div class="grupo">
         <img id="n-vista" class="vista-foto" hidden alt="">
-        <div class="dos">
-          <label class="accion">${ICONO_CAMARA}<span id="n-foto-txt">Hacer foto</span><input class="n-archivo" type="file" accept="image/*" capture="environment" hidden></label>
-          <label class="accion">${ICONO_FOTOTECA}<span>Fototeca</span><input class="n-archivo" type="file" accept="image/*" hidden></label>
-        </div>
+        <label class="accion">📷 <span id="n-foto-txt">Hacer foto</span><input id="n-foto" type="file" accept="image/*" capture="environment" hidden></label>
         <button class="accion" id="n-ia" hidden>✨ Estimar hidratos con IA</button>
       </div>
 
-      <div class="seccion">Código de barras</div>
+      <div class="seccion">CÓDIGO DE BARRAS</div>
       <div class="grupo">
-        <button class="accion" data-m="escanear">${ICONO_CODIGO}Escanear código</button>
+        <button class="accion" data-m="escanear">▥ Escanear código</button>
         <div id="n-escaner" hidden><video id="n-video" playsinline muted autoplay></video><button class="enlace" data-m="parar">Cerrar escáner</button></div>
         <div class="linea"><input id="n-codigo" inputmode="numeric" placeholder="o escríbelo"><button class="enlace" data-m="buscar">Buscar</button></div>
         <div id="n-producto" class="nota suave" hidden></div>
         <label class="linea" id="n-gramos-fila" hidden>Gramos que vas a comer <input id="n-gramos" inputmode="decimal" class="corto"></label>
       </div>
 
-      <div class="seccion">Hidratos estimados</div>
+      <div class="seccion">HIDRATOS ESTIMADOS</div>
       <div class="grupo">
         <label class="linea"><input id="n-hc" inputmode="decimal" placeholder="g (opcional)"> g</label>
         <div id="n-fuente" class="nota suave"></div>
@@ -557,9 +544,8 @@ function abrirAnadir() {
 
   $('n-nombre').addEventListener('input', () => { guardarBtn.disabled = !$('n-nombre').value.trim(); });
 
-  const elegirFoto = async ev => {
+  $('n-foto').addEventListener('change', async ev => {
     const f = ev.target.files && ev.target.files[0];
-    ev.target.value = '';
     if (!f) return;
     try {
       n.foto = await reducirFoto(f);
@@ -570,8 +556,7 @@ function abrirAnadir() {
     } catch {
       mensaje('No he podido leer la foto.');
     }
-  };
-  capaModal.querySelectorAll('.n-archivo').forEach(i => i.addEventListener('change', elegirFoto));
+  });
 
   $('n-ia').addEventListener('click', async () => {
     if (!n.foto || n.ocupado) return;
@@ -646,7 +631,7 @@ function abrirAnadir() {
     } else if (a === 'guardar') {
       const nombre = $('n-nombre').value.trim();
       if (!nombre) return;
-      const fecha = new Date(`${$('n-dia').value}T${$('n-hora').value || '00:00'}`).getTime();
+      const fecha = new Date($('n-fecha').value).getTime();
       const hc = parseFloat($('n-hc').value.replace(',', '.'));
       const c = {
         id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random().toString(16).slice(2),

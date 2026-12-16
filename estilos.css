@@ -12,8 +12,6 @@
   color-scheme: dark;
 }
 
-[hidden] { display: none !important; }
-
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
 html, body {
@@ -204,47 +202,3 @@ button:disabled { opacity: 0.4; }
 }
 #pestanas button.activa { color: var(--verde); }
 #pestanas svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-
-/* Hoja de nueva comida con aspecto de iPhone */
-.nativa { background: #05090b; }
-.nativa .hoja-barra { border-bottom: 0; padding: 14px 16px 6px; }
-.nativa .hoja-barra b { font-size: 17px; }
-.nativa .cristal {
-  color: var(--verde); font-size: 17px; padding: 10px 16px; border-radius: 99px;
-  background: rgba(255, 255, 255, 0.10); border: 1px solid rgba(255, 255, 255, 0.14);
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-}
-.nativa .cristal.fuerte { font-weight: 600; }
-.nativa .cristal:disabled { color: rgba(255, 255, 255, 0.35); opacity: 1; }
-.nativa .hoja-cuerpo { gap: 22px; padding-top: 12px; }
-.nativa .seccion {
-  font: 600 17px -apple-system, system-ui, sans-serif; letter-spacing: 0;
-  color: rgba(235, 235, 245, 0.6); margin: 0 20px -14px;
-}
-.nativa .grupo { background: #2c2c2e; border: 0; border-radius: 26px; padding: 4px 20px; }
-.nativa .grupo > * { padding: 15px 0; border-bottom: 0; }
-.nativa .grupo > :not([hidden]) ~ :not([hidden]) { border-top: 1px solid rgba(255, 255, 255, 0.10); }
-.nativa .grupo > .nota:empty { display: none; }
-.nativa .grupo input:not([type="checkbox"]):not([type="file"]) { font-size: 17px; }
-.nativa .grupo input::placeholder { color: rgba(235, 235, 245, 0.45); }
-.nativa .linea { font-size: 17px; }
-.nativa .nota { font-size: 15px; }
-.nativa .enlace { font-size: 17px; align-self: center; }
-.nativa .linea .enlace { color: rgba(235, 235, 245, 0.45); }
-.nativa .linea input:not(:placeholder-shown) + .enlace { color: var(--verde); }
-.nativa .accion { font-size: 17px; display: flex; align-items: center; gap: 14px; cursor: pointer; }
-.nativa .icono {
-  width: 30px; height: 26px; flex: none; fill: none; stroke: currentColor;
-  stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round;
-}
-.nativa .dos { display: flex; gap: 16px; }
-.nativa .dos > .accion { flex: 1; }
-.nativa .fila-der { gap: 8px; }
-.nativa .grupo input.pastilla {
-  -webkit-appearance: none; appearance: none; width: auto; min-width: 0;
-  background: #3a3a3c; color: #fff; font-size: 17px; padding: 7px 14px;
-  border-radius: 99px; text-align: center;
-}
-.nativa input.pastilla::-webkit-date-and-time-value { text-align: center; }
-.nativa input.pastilla::-webkit-calendar-picker-indicator { display: none; }
-.nativa .grupo > input:not([type="file"]) { padding: 15px 0 !important; }
